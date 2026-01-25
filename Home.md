@@ -18,8 +18,8 @@ Config file is written in [KDL](https://kdl.dev/) format but medius extend funct
     - Multiple values are allowed to make surface anchored to corner, or along the edge
 
 - rows
-    - Container of one or more [RowItem].
-    - Each [RowItem] stacked vertically in main window
+    - Container of one or more [RowItem](#rowitem).
+    - Each [RowItem](#rowitem) stacked vertically in main window
 
 - width
     - Main window request this width to compositor as minimum width
@@ -32,7 +32,7 @@ Config file is written in [KDL](https://kdl.dev/) format but medius extend funct
     - Space between main window content and its border
 
 - spacing
-    - Space between [RowItem] stack in window
+    - Space between [RowItem](#rowitem) stack in window
 
 - animation_duration
     - Used in [ExpanderItem] revealer animation
@@ -48,7 +48,7 @@ Config file is written in [KDL](https://kdl.dev/) format but medius extend funct
 
 This is heart of medius, RowItem present widgets it contains stacked horizontally as columns. 
 
-Each RowItem holds a revealer that contains all [ExpanderItem] its children have. All RowItem children can control this revealer, usually by a [ButtonWidget] with expander property.
+Each RowItem holds a revealer that contains all [ExpanderItem] its children have. All RowItem children can control this revealer, usually by a [ButtonWidget](https://github.com/oisanjaya/medius/wiki/Widgets#buttonwidget) with expander property.
 
 RowItem must be named, this name will be appended to a CSS class name of the RowItem underlying widget so user can easily style targeted widget.
 
@@ -74,19 +74,19 @@ rows {
 ### Properties
 
 - button
-    - Create a [ButtonWidget]
+    - Create a [ButtonWidget]https://github.com/oisanjaya/medius/wiki/Widgets#buttonwidget
 
 - slider
-    - Create a [SliderWidget]
+    - Create a [SliderWidget]https://github.com/oisanjaya/medius/wiki/Widgets#sliderwidget
 
 - list
-    - Create a [ListWidget]
+    - Create a [ListWidget]https://github.com/oisanjaya/medius/wiki/Widgets#listwidget
 
 - image
-    - Create a [ImageWidget]
+    - Create a [ImageWidget]https://github.com/oisanjaya/medius/wiki/Widgets#imagewidget
 
 - enabled
-    - Create a [ButtonWidget]
+    - Show or hide this [RowItem](#rowitem)
 
-- button
-    - Create a [ButtonWidget]
+- height
+    - Request height of this row
