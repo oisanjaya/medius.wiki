@@ -1,5 +1,3 @@
-# Widgets
-
 ## ButtonWidget
 
 ### Behaviours
