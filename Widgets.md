@@ -4,7 +4,7 @@
 
 - General
     - Using `button` keyword
-    - Buttons may only be a child of a [RowItem] or a [ExpanderItem]
+    - Buttons may only be a child of a [RowItem](https://github.com/oisanjaya/medius/wiki#rowitem) or a [ExpanderItem]
     - Common widget's `label` are placed below icon if not `hidden`
 
 - Button type
@@ -20,7 +20,7 @@
 
 - on_click_on
     - A shell command to run when button is clicked; if button is a toggle button this command only run when button state is Active
-    - May have `regenerate_list` argument that regenerates [ListWidget](#listwidget) contained in this button's parent [RowItem]
+    - May have `regenerate_list` argument that regenerates [ListWidget](#listwidget) contained in this button's parent [RowItem](https://github.com/oisanjaya/medius/wiki#rowitem)
 
 - on_click_off
     - A shell command to run when toggle button is clicked and button state is Inactive. Note: if `on_click_on` absent, this command will never run
@@ -58,7 +58,7 @@
 
 - General
     - Using `image` keyword
-    - Images may only be a child of a [RowItem] or a [ExpanderItem]
+    - Images may only be a child of a [RowItem](https://github.com/oisanjaya/medius/wiki#rowitem) or a [ExpanderItem]
     - The image will behave like CSS' `object-fit: contain` in its container
     - Common widget's `label` are placed below image if not `hidden`
 
@@ -79,7 +79,7 @@
 
 - General
     - Using `slider` keyword
-    - Sliders may only be a child of a [RowItem] or a [ExpanderItem]
+    - Sliders may only be a child of a [RowItem](https://github.com/oisanjaya/medius/wiki#rowitem) or a [ExpanderItem]
     - Common widget's `label` are placed below slider if not `hidden`
     - Slider value granularity is 1 in range of `range_low`..`range_high`, that is slider always generate an integer value
     - `on_change` will be called after slider's value stable at one point some short time
@@ -158,7 +158,7 @@
 ### Properties
 
 - generate
-    - shell command
+    - It should contain a shell command writing on stdout
     - Should generate a list separated by newline character. Each line become an entry to the list.
     - Each line must generate 3 fields separated by tab character
         - First field is a value to be pass into command
@@ -178,3 +178,43 @@
 - max_height
     - Maximum height of List Widget, if total list children height exceeds this number, scrolled window will be shown
     - Has default value of `600`
+
+
+## PopoverWidget
+
+### Behaviours
+
+- General
+    - Using `slider` keyword
+    - Sliders may only be a child of a [RowItem](https://github.com/oisanjaya/medius/wiki#rowitem) or a [ExpanderItem]
+    - Common widget's `label` are placed below slider if not `hidden`
+    - Slider value granularity is 1 in range of `range_low`..`range_high`, that is slider always generate an integer value
+    - `on_change` will be called after slider's value stable at one point some short time
+
+- Button type
+    - Slider's [ButtonWidget](#buttonwidget) only shown if either `on_click_on` or `on_click_off` supplied
+    - Slider's [ButtonWidget](#buttonwidget) is a toggle if both `on_click_on` and `on_click_off` supplied, otherwise the button is a normal button
+
+- Icons
+    - If final icon name applied to button is `"none"` the icon is hidden
+    - When slider's [ButtonWidget](#buttonwidget) shown, icon is owned by slider's [ButtonWidget](#buttonwidget)
+    - When slider's [ButtonWidget](#buttonwidget) hidden, icon still shown before slider as static image
+
+- Popover Button
+    - Popover button only shown if `popover_menu` supplied. More explanation in [PopoverWidget]
+
+### Properties
+
+- generate
+    - It should contain a shell command writing on stdout
+    - Should generate a list separated by newline character. Each line become an entry to the list.
+    - Each line must generate 3 fields separated by tab character
+        - First field is a value to be pass into command
+        - Second field is a label to be shown as list entry
+        - Third field determine whether corresponding list entry in Active state
+            - Third field should only output a "0" or a "1"
+            
+[ExpanderItem]
+[Static or Dynamic State]
+[PopoverWidget]
+[Parameterized Command]
