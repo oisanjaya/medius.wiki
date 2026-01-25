@@ -142,7 +142,7 @@
     - A KDL node to be supplied to a [PopoverWidget]
 
 
-## List Widget
+## ListWidget
 
 ### Behaviours
 
