@@ -74,16 +74,16 @@ rows {
 ### Properties
 
 - button
-    - Create a [ButtonWidget]https://github.com/oisanjaya/medius/wiki/Widgets#buttonwidget
+    - Create a [ButtonWidget](https://github.com/oisanjaya/medius/wiki/Widgets#buttonwidget)
 
 - slider
-    - Create a [SliderWidget]https://github.com/oisanjaya/medius/wiki/Widgets#sliderwidget
+    - Create a [SliderWidget](https://github.com/oisanjaya/medius/wiki/Widgets#sliderwidget)
 
 - list
-    - Create a [ListWidget]https://github.com/oisanjaya/medius/wiki/Widgets#listwidget
+    - Create a [ListWidget](https://github.com/oisanjaya/medius/wiki/Widgets#listwidget)
 
 - image
-    - Create a [ImageWidget]https://github.com/oisanjaya/medius/wiki/Widgets#imagewidget
+    - Create a [ImageWidget](https://github.com/oisanjaya/medius/wiki/Widgets#imagewidget)
 
 - enabled
     - Show or hide this [RowItem](#rowitem)
