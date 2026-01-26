@@ -35,7 +35,7 @@ Config file is written in [KDL](https://kdl.dev/) format but medius extend funct
     - Space between [RowItem](#rowitem) stack in window
 
 - animation_duration
-    - Used in [ExpanderItem] revealer animation
+    - Used in [ExpanderItem](https://github.com/oisanjaya/medius/wiki#expanderitem) revealer animation
 
 - rounded_corner
     - Default corner of widgets
@@ -48,7 +48,7 @@ Config file is written in [KDL](https://kdl.dev/) format but medius extend funct
 
 This is heart of medius, RowItem present widgets it contains stacked horizontally as columns. 
 
-Each RowItem holds a revealer that contains all [ExpanderItem] its children have. All RowItem children can control this revealer, usually by a [ButtonWidget](https://github.com/oisanjaya/medius/wiki/Widgets#buttonwidget) with expander property.
+Each RowItem holds a revealer that contains all [ExpanderItem](https://github.com/oisanjaya/medius/wiki#expanderitem) its children have. All RowItem children can control this revealer by a [ButtonWidget](https://github.com/oisanjaya/medius/wiki/Widgets#buttonwidget) with expander property.
 
 RowItem must be named, this name will be appended to a CSS class name of the RowItem underlying widget so user can easily style targeted widget.
 
@@ -86,7 +86,9 @@ rows {
     - Create a [ImageWidget](https://github.com/oisanjaya/medius/wiki/Widgets#imagewidget)
 
 - enabled
-    - Show or hide this [RowItem](#rowitem)
+    - May contain simple command string or have child of periodic state regeneration command. Explained further on [Static or Dynamic State](https://github.com/oisanjaya/medius/wiki/Widgets#static_or_dynamic_state)
+    - It should contain a shell command writing on stdout
+        - A value of `"0"` hides this [RowItem](#rowitem)
 
 - height
     - Request height of this row
