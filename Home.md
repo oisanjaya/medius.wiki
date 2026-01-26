@@ -1,3 +1,5 @@
+# Medius Configuration Reference
+
 Medius is a high-performance tool designed to create surfaces (windows) on the [top shell layer](https://wayland.app/protocols/wlr-layer-shell-unstable-v1) of Wayland compositors. This document serves as the technical specification for configuration, layout logic, and widget behavior.
 
 ---
