@@ -51,7 +51,7 @@ Medius extends standard KDL functionality with the `include` key. This allows yo
 | **spacing** | `0` | Vertical space between stacked `RowItem` containers. |
 | **rounded_corner** | `0` | The default corner radius applied to all widgets. |
 | **animation_duration**| `0` | Speed (ms) for the [ExpanderItem](#expanderitem-expander) revealers. |
-| **close_timeout** | `none` | Milliseconds to wait before closing after mouse-out. `-1` to disable. |
+| **close_timeout** | `-1` | Milliseconds to wait before closing after mouse-out. `-1` to disable. |
 
 ---
 
