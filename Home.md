@@ -59,7 +59,7 @@ Medius extends standard KDL functionality with the `include` key. This allows yo
 
 ## RowItem
 
-The `RowItem` is the primary layout component. While rows are stacked vertically, the [widgets](#widgets) inside a specific `RowItem` are stacked horizontally (as columns).
+The `RowItem` is the primary layout component. While rows are stacked vertically, the [widgets](#widgets) inside a specific `RowItem` are stacked horizontally (as columns). `enabled` property may be used to dynimacally show/hide this widget.
 
 * **Revealer Management:** Each RowItem manages a "revealer" container that houses all child `ExpanderItems`. This is toggled via a `ButtonWidget` with the `expander` property.
 * **CSS Customization:** Every RowItem requires a `name`. This name is appended to the widget's CSS class, allowing for granular styling.
@@ -74,6 +74,20 @@ rows {
     }
 }
 ```
+
+* **Complete Property Descriptions**:
+    | Property | Default | Description |
+    | :--- | :--- | :--- |
+    | **enabled** | `""` | A shell command outputs to stdout. A return value of `0` will hide this RowItem otherwise show this RowItem. It supports [Dynamic State](#static-vs-dynamic-state)  |
+    | **height** | `-1` | The minimum height (in pixels) requested for this row. |
+    | **rows** | `""` | RowItems may be nested, this property house child row item as if it is a widget (i.e. child rows stacked next to widgets). |
+    | **rows** | `""` | RowItems may be nested, this property house child row item as if it is a widget (i.e. child rows stacked next to widgets). |
+    | **button** | `""` | Create a [`ButtonWidget`](#buttonwidget-button). |
+    | **slider** | `""` | Create a [`SliderWidget`](#sliderwidget-slider). |
+    | **list** | `""` | Create a [`ListWidget`](#listwidget-list). |
+    | **image** | `""` | Create an [`ImageWidget`](#imagewidget-image). |
+    | **textbox** | `""` | Create an [`TextboxWidget`](#textboxwidget-textbox). |
+
 
 ## Widgets
 
@@ -92,6 +106,7 @@ All widgets share a common `label` property, which is positioned below the widge
 * **Complete Property Descriptions**:
     | Property | Default | Description |
     | :--- | :--- | :--- |
+    | **regenerate_list** | `""` | If this property set, after any `on_click_*` command, this widget will regenerate any `ListWidget` siblings it has. |
     | **on_click_on** | `""` | A shell command to run when button is clicked; if button is a **toggle button** this command only run when button state is Active. |
     | **on_click_off** | `""` | A shell command to run when **toggle button** is clicked and button state is Inactive. Note: if `on_click_on` absent, this command will never run. |
     | **expander** |  | Triggers parent revealer. See [ExpanderItem](#expanderitem-expander). |
@@ -129,6 +144,7 @@ All widgets share a common `label` property, which is positioned below the widge
     | **icon_on** | `"none"` | Property to be passed onto slider's `ButtonWidget`. |
     | **icon_off** | `"none"` | Property to be passed onto slider's `ButtonWidget`. |
     | **icon_size** | `24` | Property to be passed onto slider's `ButtonWidget`. |
+    | **button_get_state** | `""` | Property to be passed onto slider's `ButtonWidget` as get_state. |
     | **get_state** |  | <ul><li>Expects output on stdout</li><li>Command must return two tab-separated fields: `Value` and `ButtonActive`</li><li>A `ButtonActive` value of `0` makes button state Inactive if button is a *toggle button* and set `icon_off` as button icon</li><li>Otherwise make button state Active, if button is a *toggle button* and set `icon_on` as button icon</li><li>Support [Dynamic State](#static-vs-dynamic-state)</li></ul> |
     | **on_change** | `""` | A shell command to run when slider changed value. This command will be executed after slider has been stabilized to a value. This is a [Parameterized commanad](#parameterized-commands) receiving slider's `Value` |
     | **range_low** | `0` | Lowest `Value` this widget had. |
@@ -156,6 +172,20 @@ All widgets share a common `label` property, which is positioned below the widge
     | **range_high** | `100` | Highest `Value` this widget had. |
     | **popover_menu** | `""` | A KDL node to build a [PopoverWidget](#popoverwidget-popover_menu). |
 
+
+### TextboxWidget (`textbox`)
+* **Behaviors**: 
+    * Create a container for text.
+    * Text may be formatted inline using Pango markup.
+    * If `command` property supplied, this widget internally act as a button.
+
+* **Complete Property Descriptions**:
+    | Property | Default | Description |
+    | :--- | :--- | :--- |
+    | **label** | `""` | Label being displayed in the container. This maybe formatted inline using Pango markup |
+    | **command** | `""` | If this property set, this widget act like a button; Run this command when clicked  |
+
+
 ### PopoverWidget (`popover_menu`)
 * **Behaviors**: 
     * A child of a [SliderWidget](#sliderwidget). 
@@ -166,7 +196,7 @@ All widgets share a common `label` property, which is positioned below the widge
 * **Complete Property Descriptions**:
     | Property | Default | Description |
     | :--- | :--- | :--- |
-    | **on_click_on** | `""` | A [Parameterized Command](#parameterized-commands) that run when a menu item clicked; Receiving `Value` of corresponding menu item |
+    | **on_click** | `""` | A [Parameterized Command](#parameterized-commands) that run when a menu item clicked; Receiving `Value` of corresponding menu item |
     | **generate** |  | <ul><li>Expects output on stdout</li><li>Command must output one entry per line of two tab-separated fields: `Value` and `Label`</li></ul> |
 
 ### ExpanderItem (`expander`)
