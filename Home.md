@@ -94,7 +94,9 @@ rows {
 ## Widgets
 
 Widgets must be defined as children of either a `RowItem` or an `ExpanderItem`.
+
 All widgets share common properties
+
     | Property | Default | Description |
     | :--- | :--- | :--- |
     | **label** | `""` | Label text, which is positioned below the widget unless explicitly hidden by adding `hidden` keyword after `label` property name. This label also used to create CSS class for the widget |
