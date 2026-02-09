@@ -96,12 +96,11 @@ rows {
 Widgets must be defined as children of either a `RowItem` or an `ExpanderItem`.
 
 All widgets share common properties
-
-    | Property | Default | Description |
-    | :--- | :--- | :--- |
-    | **label** | `""` | Label text, which is positioned below the widget unless explicitly hidden by adding `hidden` keyword after `label` property name. This label also used to create CSS class for the widget |
-    | **rotation** | `"normal"` | Possisble values are `normal`, `left`, `right`, `upsidedown`. This property will rotate widget's content accordingly |
-    | **tooltip** | `""` | A shell command outputs to stdout returning string to be used as tooltip when the wiget hovered by mouse pointer. This property may be formatted using [Pango](https://docs.gtk.org/Pango/pango_markup.html) markup. It supports [Dynamic State](#static-vs-dynamic-state) |
+| Property | Default | Description |
+| :--- | :--- | :--- |
+| **label** | `""` | Label text, which is positioned below the widget unless explicitly hidden by adding `hidden` keyword after `label` property name. This label also used to create CSS class for the widget |
+| **rotation** | `"normal"` | Possisble values are `normal`, `left`, `right`, `upsidedown`. This property will rotate widget's content accordingly |
+| **tooltip** | `""` | A shell command outputs to stdout returning string to be used as tooltip when the wiget hovered by mouse pointer. This property may be formatted using [Pango](https://docs.gtk.org/Pango/pango_markup.html) markup. It supports [Dynamic State](#static-vs-dynamic-state) |
 
 ### ButtonWidget (`button`)
 * **Behaviors**: 
