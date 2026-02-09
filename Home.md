@@ -1,6 +1,6 @@
 # Medius Configuration Reference
 
-Medius is a high-performance tool designed to create surfaces (windows) on the [top shell layer](https://wayland.app/protocols/wlr-layer-shell-unstable-v1) of Wayland compositors. This document serves as the technical specification for configuration, layout logic, and widget behavior.
+Medius is a high-performance tool designed to create surfaces (windows) on the [shell layer](https://wayland.app/protocols/wlr-layer-shell-unstable-v1) of Wayland compositors. This document serves as the technical specification for configuration, layout logic, and widget behavior.
 
 ---
 
@@ -45,6 +45,7 @@ Medius extends standard KDL functionality with the `include` key. This allows yo
 
 | Property | Default | Description |
 | :--- | :--- | :--- |
+| **use_layer** | `normal` | Accepts `normal`, `overlay`, `top`, `bottom`, `background`. Specify which [shell layer](https://wayland.app/protocols/wlr-layer-shell-unstable-v1) medius will reside. |
 | **anchor** | `none` | Accepts `left`, `right`, `top`, `bottom`. Combine two for corners. |
 | **rows** | Required | Container for [RowItems](#rowitem), stacked vertically. |
 | **width** | `150` | The minimum width (in pixels) requested from the compositor. |
@@ -54,6 +55,7 @@ Medius extends standard KDL functionality with the `include` key. This allows yo
 | **rounded_corner** | `0` | The default corner radius applied to all widgets. |
 | **animation_duration**| `0` | Speed (ms) for the [ExpanderItem](#expanderitem-expander) revealers. |
 | **close_timeout** | `-1` | Milliseconds to wait before closing after mouse-out. `-1` to disable. |
+| **close_on_escape** | `` | If this property defined, medius will close on `Escape` keypress |
 
 ---
 
@@ -79,8 +81,8 @@ rows {
     | Property | Default | Description |
     | :--- | :--- | :--- |
     | **enabled** | `""` | A shell command outputs to stdout. A return value of `0` will hide this RowItem otherwise show this RowItem. It supports [Dynamic State](#static-vs-dynamic-state)  |
+    | **expand** | `""` | If this property supplied, RowItem will take available space vertically. If multiple RowItem expanded, available space to expand shared equally between expanding RowItems. This property accepts `centered` value which make the RowItem center aligned vertically |
     | **height** | `-1` | The minimum height (in pixels) requested for this row. |
-    | **rows** | `""` | RowItems may be nested, this property house child row item as if it is a widget (i.e. child rows stacked next to widgets). |
     | **rows** | `""` | RowItems may be nested, this property house child row item as if it is a widget (i.e. child rows stacked next to widgets). |
     | **button** | `""` | Create a [`ButtonWidget`](#buttonwidget-button). |
     | **slider** | `""` | Create a [`SliderWidget`](#sliderwidget-slider). |
@@ -91,7 +93,13 @@ rows {
 
 ## Widgets
 
-All widgets share a common `label` property, which is positioned below the widget unless explicitly hidden. Widgets must be defined as children of either a `RowItem` or an `ExpanderItem`.
+Widgets must be defined as children of either a `RowItem` or an `ExpanderItem`.
+All widgets share common properties
+    | Property | Default | Description |
+    | :--- | :--- | :--- |
+    | **label** | `""` | Label text, which is positioned below the widget unless explicitly hidden by adding `hidden` keyword after `label` property name. This label also used to create CSS class for the widget |
+    | **rotation** | `"normal"` | Possisble values are `normal`, `left`, `right`, `upsidedown`. This property will rotate widget's content accordingly |
+    | **tooltip** | `""` | A shell command outputs to stdout returning string to be used as tooltip when the wiget hovered by mouse pointer. This property may be formatted using [Pango](https://docs.gtk.org/Pango/pango_markup.html) markup. It supports [Dynamic State](#static-vs-dynamic-state) |
 
 ### ButtonWidget (`button`)
 * **Behaviors**: 
@@ -127,6 +135,9 @@ All widgets share a common `label` property, which is positioned below the widge
     | Property | Default | Description |
     | :--- | :--- | :--- |
     | **get_state** |  | <ul><li>Expects output on stdout</li><ul><li>An invalid URI renders nothing to image container</li><li>Note this widget expects URI like file://\[absolunt-path-to-a-file\] for local files></li></ul><li>Support [Dynamic State](#static-vs-dynamic-state)</li></ul> |
+    | **label** | `""` | Behaves differently from another wiget label property which is a static text, this is a shell command producing label to be displayed in the container. This maybe formatted inline using Pango markup. It supports [Dynamic State](#static-vs-dynamic-state) |
+    | **on_click_on** | `""` | A shell command to run when button is clicked; if button is a **toggle button** this command only run when button state is Active. |
+    | **on_click_off** | `""` | A shell command to run when **toggle button** is clicked and button state is Inactive. Note: if `on_click_on` absent, this command will never run. |
 
 
 ### SliderWidget (`slider`)
@@ -162,8 +173,8 @@ All widgets share a common `label` property, which is positioned below the widge
 * **Complete Property Descriptions**:
     | Property | Default | Description |
     | :--- | :--- | :--- |
-    | **on_click_on** | `""` | A [Parameterized Command](#parameterized-commands) that run when list clicked in Active state; Receiving `Value` of corresponding list item. |
-    | **on_click_off** | `""` | A [Parameterized Command](#parameterized-commands) that run when list clicked in Inactive state; Receiving `Value` of corresponding list item. |
+    | **on_click_on** | `""` | A [Parameterized Command](#parameterized-commands) that run when list clicked in Active state; Receiving `Value` of corresponding list item. It may be marked `regenerate_list` resulting the list will be regenerated after click command finishes |
+    | **on_click_off** | `""` | A [Parameterized Command](#parameterized-commands) that run when list clicked in Inactive state; Receiving `Value` of corresponding list item. It may be marked `regenerate_list` resulting the list will be regenerated after click command finishes |
     | **max_height** | `600` | Maximum height in pixels this widget can expand to, if child widget takes more than this height a scrolled window will appear. |
     | **hover_color** | `#00000000` | RGBA hex color that used as item list background when hovered by mouse pointer. |
     | **generate** |  | <ul><li>Expects output on stdout</li><li>Command must output one entry per line of three tab-separated fields: `Value`, `Label`, and `State`</li></ul> |
@@ -182,7 +193,7 @@ All widgets share a common `label` property, which is positioned below the widge
 * **Complete Property Descriptions**:
     | Property | Default | Description |
     | :--- | :--- | :--- |
-    | **label** | `""` | Label being displayed in the container. This maybe formatted inline using Pango markup |
+    | **label** | `""` | Behaves differently from another wiget label property which is a static text, this is a shell command producing label to be displayed in the container. This maybe formatted inline using Pango markup. It supports [Dynamic State](#static-vs-dynamic-state) |
     | **command** | `""` | If this property set, this widget act like a button; Run this command when clicked  |
 
 
