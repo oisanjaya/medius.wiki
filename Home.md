@@ -120,7 +120,7 @@ All widgets share common properties
     | **on_click_off** | `""` | A shell command to run when **toggle button** is clicked and button state is Inactive. Note: if `on_click_on` absent, this command will never run. |
     | **expander** |  | Triggers parent revealer. See [ExpanderItem](#expanderitem-expander). |
     | **get_state** |  | <ul><li>Expects output on stdout</li><ul><li>A value of `0` makes button state Inactive if button is a *toggle button* and set `icon_off` as button icon</li><li>Otherwise make button state Active, if button is a *toggle button* and set `icon_on` as button icon</li></ul><li>Support [Dynamic State](#static-vs-dynamic-state)</li></ul> |
-    | **icon_on** | `"none"` | Icon used when button state is Active |
+    | **icon_on** | `"none"` | Icon used when button state is Active; Supports [Array Icon](#array-icon) based on `get_state` value |
     | **icon_off** | `"none"` | Icon used when button state is Inactive or button is not **toggle button** |
     | **icon_size** | `24` | The size in pixels to display icons at. |
 
@@ -153,11 +153,11 @@ All widgets share common properties
     | :--- | :--- | :--- |
     | **on_click_on** | `""` | Property to be passed onto slider's `ButtonWidget`. |
     | **on_click_off** | `""` | Property to be passed onto slider's `ButtonWidget`. |
-    | **icon_on** | `"none"` | Property to be passed onto slider's `ButtonWidget`. |
-    | **icon_off** | `"none"` | Property to be passed onto slider's `ButtonWidget`. |
+    | **icon_on** | `"none"` | Property to be passed onto slider's `ButtonWidget`. Icon rendered as regular image when neither `on_click_on` nor `on_click_off` supplied |
+    | **icon_off** | `"none"` | Property to be passed onto slider's `ButtonWidget`. Icon rendered as regular image when neither `on_click_on` nor `on_click_off` supplied |
     | **icon_size** | `24` | Property to be passed onto slider's `ButtonWidget`. |
     | **button_get_state** | `""` | Property to be passed onto slider's `ButtonWidget` as get_state. |
-    | **get_state** |  | <ul><li>Expects output on stdout</li><li>Command must return two tab-separated fields: `Value` and `ButtonActive`</li><li>A `ButtonActive` value of `0` makes button state Inactive if button is a *toggle button* and set `icon_off` as button icon</li><li>Otherwise make button state Active, if button is a *toggle button* and set `icon_on` as button icon</li><li>Support [Dynamic State](#static-vs-dynamic-state)</li></ul> |
+    | **get_state** | `""` | A shell command returing `Value` this value is used as slider position; Support [Dynamic State](#static-vs-dynamic-state) |
     | **on_change** | `""` | A shell command to run when slider changed value. This command will be executed after slider has been stabilized to a value. This is a [Parameterized commanad](#parameterized-commands) receiving slider's `Value` |
     | **range_low** | `0` | Lowest `Value` this widget had. |
     | **range_high** | `100` | Highest `Value` this widget had. |
@@ -220,6 +220,9 @@ All widgets share common properties
 
 ## Advanced Mechanics
 
+### Array Icon
+`icon_on` property may have node form instead of simple string value. In this form icon being used determined by some value, typically `get_state` return value. `icon_on` expects a value within range of `0`..`100` then medius will round up this number in scale of `icon_on` children count and select coresponding `icon_on` child index as icon.
+
 ### Static vs. Dynamic State
 Medius distinguishes between values that are set once and values that need to be updated in real-time. Properties supporting this (like `get_state`) accept two formats:
 
@@ -227,8 +230,6 @@ Medius distinguishes between values that are set once and values that need to be
 2.  **Dynamic State**: A KDL node containing:
     * `command`: The shell command to run.
     * `interval`: The time in seconds between each execution.
-
-
 
 ### Parameterized Commands
 For interactive widgets (like Sliders or Lists), Medius needs to pass a value to your shell scripts. This is handled via a **Token System**:
